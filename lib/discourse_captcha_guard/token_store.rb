@@ -92,6 +92,19 @@ module ::DiscourseCaptchaGuard
         redis.get(pass_key(user_id, scene)).present?
       end
 
+      # ---------- 邮箱验证码流程通行证 ----------
+      # 按邮箱哈希存储，使"重新发送验证码"能复用已通过的验证，
+      # 避免用户每次重发都要重新做验证码
+      def pass_login_code!(email, ttl_minutes)
+        return if email.blank? || ttl_minutes.to_i <= 0
+        redis.setex(login_code_key(email), ttl_minutes.to_i * 60, "1")
+      end
+
+      def login_code_passed?(email)
+        return false if email.blank?
+        redis.get(login_code_key(email)).present?
+      end
+
       # ---------- 登录失败计数 ----------
       def bump_login_failure(login)
         return if login.blank?
@@ -146,6 +159,10 @@ module ::DiscourseCaptchaGuard
 
       def pass_key(user_id, scene)
         "#{PREFIX}:pass:#{user_id}:#{scene}"
+      end
+
+      def login_code_key(email)
+        "#{PREFIX}:login_code:#{safe(email.to_s.strip.downcase)}"
       end
 
       def login_fail_key(login)

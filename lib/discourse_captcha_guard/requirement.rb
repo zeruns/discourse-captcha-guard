@@ -70,6 +70,19 @@ module ::DiscourseCaptchaGuard
         end
       end
 
+      # ---------- 邮箱验证码（注册/登录的邮箱步骤） ----------
+      # 该入口同时用于「注册」和「邮箱验证码登录」，需按 signup 参数区分：
+      #   signup=true  → 按注册场景策略
+      #   signup=false → 按登录场景策略
+      def needed_for_login_code?(signup:, email: nil)
+        return false unless enabled?
+        if signup
+          needed_for_signup?
+        else
+          needed_for_login?(email)
+        end
+      end
+
       # ---------- 发帖 ----------
       # @param user [User]
       # @param opts [Hash] PostCreator 选项（用于识别私信）

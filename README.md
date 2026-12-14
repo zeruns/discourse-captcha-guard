@@ -41,6 +41,18 @@
 | 每次发帖 | `captcha_guard_on_every_post` | 关 |
 | 私信 | `captcha_guard_on_pm` | 关 |
 
+### 各注册/登录入口的覆盖情况
+
+| 入口 | 是否验证 | 说明 |
+| --- | --- | --- |
+| 邮箱验证码注册（`POST /session/login-code`，`signup=true`） | ✅ | 在**发送验证码邮件之前**校验，同时防止邮件轰炸 |
+| 邮箱验证码重发 | 豁免 | 按邮箱签发短期通行证，避免重复验证 |
+| 完整注册表单（`POST /u`） | ✅ | 走 `UsersController#create` |
+| 密码登录（`POST /session`） | ✅ | 按 `captcha_guard_login_mode` 策略 |
+| 邀请链接注册 | 豁免 | 邀请码本身即信任凭证，由核心校验 |
+| 社交登录（Google / GitHub 等） | 豁免 | 身份已由第三方验证，与官方插件行为一致 |
+| API Key 请求 | 豁免 | 服务端 `is_api?` 判断 |
+
 ### 豁免规则（优先级高于场景开关）
 
 - 管理员 / 版主（staff）与系统用户
@@ -190,6 +202,14 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 4. 移动端 App 走 API Key 时豁免（服务端 `is_api?` 判断）
 
 ## 九、更新日志
+
+### v1.0.1
+
+- **修复：开启邮箱验证码登录的站点注册不受保护**。该类站点注册走
+  `POST /session/login-code`（发码 → 校验 → 建号），不经过 `UsersController#create`，
+  原实现完全无效。现改为在**发送验证码前**校验，并支持重发复用通行证
+- 邀请链接与社交登录豁免验证
+- 测试 42 → 46 个
 
 ### v1.0.0
 
