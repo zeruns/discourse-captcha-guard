@@ -1,7 +1,6 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
-import { on } from "@ember/modifier";
 import didInsert from "@ember/render-modifiers/modifiers/did-insert";
 import willDestroy from "@ember/render-modifiers/modifiers/will-destroy";
 import loadScript from "discourse/lib/load-script";
@@ -176,8 +175,8 @@ export default class CaptchaGuardWidget extends Component {
     {{else}}
       <div
         class="captcha-guard-thirdparty"
-        {{did-insert this.setup}}
-        {{will-destroy this.teardown}}
+        {{didInsert this.setup}}
+        {{willDestroy this.teardown}}
       >
         {{#if this.error}}
           <div class="captcha-guard-error">{{this.error}}</div>

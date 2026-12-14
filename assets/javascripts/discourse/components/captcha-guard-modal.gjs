@@ -1,6 +1,5 @@
 import Component from "@glimmer/component";
 import { action } from "@ember/object";
-import { on } from "@ember/modifier";
 import { i18n } from "discourse-i18n";
 import DModal from "discourse/ui-kit/d-modal";
 import CaptchaGuardWidget from "./captcha-guard-widget";

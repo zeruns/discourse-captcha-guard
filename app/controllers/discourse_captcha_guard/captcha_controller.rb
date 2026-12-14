@@ -8,10 +8,17 @@ module ::DiscourseCaptchaGuard
     skip_before_action :redirect_to_login_if_required
     before_action :ensure_enabled
 
-    # 出题：返回 { id, svg }
+    # 出题：返回 { id, data_uri }
     def challenge
-      rate_limited = RateLimiter.new(nil, "captcha-guard-challenge-#{request.remote_ip}", 30, 60).performed?
-      if rate_limited
+      # 限流：同一 IP 每分钟最多取 30 次题目（防刷题/撞库式爆破）
+      begin
+        RateLimiter.new(
+          nil,
+          "captcha-guard-challenge-#{request.remote_ip}",
+          30,
+          60,
+        ).performed!
+      rescue RateLimiter::LimitExceeded
         return render json: { error: I18n.t("captcha_guard.rate_limited") }, status: 429
       end
 

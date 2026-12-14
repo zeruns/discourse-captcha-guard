@@ -1,7 +1,6 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
-import { on } from "@ember/modifier";
 import didInsert from "@ember/render-modifiers/modifiers/did-insert";
 import { ajax } from "discourse/lib/ajax";
 import { i18n } from "discourse-i18n";
@@ -77,7 +76,7 @@ export default class ArithmeticCaptcha extends Component {
   }
 
   <template>
-    <div class="captcha-guard-arithmetic" {{did-insert this.setup}}>
+    <div class="captcha-guard-arithmetic" {{didInsert this.setup}}>
       <label class="captcha-guard-label">
         {{i18n "captcha_guard.arithmetic_label"}}
       </label>
