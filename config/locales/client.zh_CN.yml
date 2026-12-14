@@ -1,0 +1,20 @@
+zh_CN:
+  js:
+    captcha_guard:
+      title: "人机验证"
+      subtitle: "为确认你是真人，请完成以下验证。"
+      cancel: "取消"
+      confirm: "验证并继续"
+      verifying: "验证中…"
+      loading: "验证码加载中…"
+      load_failed: "验证码加载失败，请检查网络后重试。"
+      not_configured: "验证码尚未配置，请联系管理员。"
+      arithmetic_label: "请计算下面的算式并填写结果"
+      arithmetic_placeholder: "输入答案"
+      refresh: "换一题"
+      submit: "验证"
+      answer_wrong: "答案不正确，请重试。"
+      expired: "验证码已过期，请刷新。"
+      login_required: "请先完成人机验证再登录。"
+      post_required: "为防止垃圾内容，发帖前请完成人机验证。"
+      once_passed: "验证通过，%{minutes} 分钟内发帖无需再次验证。"

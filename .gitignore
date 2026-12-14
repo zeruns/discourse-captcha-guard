@@ -1,0 +1,13 @@
+# 编辑器与系统文件
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# 日志与临时文件
+*.log
+tmp/
+
+# 密钥绝不入库（全部存于站点设置）
+*.secrets
+.env

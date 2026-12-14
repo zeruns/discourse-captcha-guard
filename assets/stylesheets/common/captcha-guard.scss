@@ -1,0 +1,75 @@
+// discourse-captcha-guard —— 样式
+// 全部使用 Discourse 主题变量，自动适配浅色/深色主题。
+
+.captcha-guard-subtitle {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+  margin-bottom: 1em;
+}
+
+.captcha-guard-widget,
+.captcha-guard-arithmetic,
+.captcha-guard-thirdparty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.captcha-guard-label {
+  font-size: var(--font-down-1);
+  color: var(--primary-high);
+}
+
+.captcha-guard-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+
+.captcha-guard-image {
+  border-radius: var(--d-border-radius);
+  border: 1px solid var(--primary-low);
+  background: var(--secondary);
+  user-select: none;
+  -webkit-user-drag: none;
+
+  &--loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 56px;
+    font-size: var(--font-down-2);
+    color: var(--primary-medium);
+  }
+}
+
+.captcha-guard-input {
+  flex: 1 1 120px;
+  min-width: 100px;
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--primary-low-mid);
+  border-radius: var(--d-border-radius);
+  background: var(--secondary);
+  color: var(--primary);
+
+  &:focus {
+    outline: none;
+    border-color: var(--tertiary);
+  }
+}
+
+.captcha-guard-error {
+  color: var(--danger);
+  font-size: var(--font-down-1);
+}
+
+.captcha-guard-hint {
+  color: var(--primary-medium);
+  font-size: var(--font-down-1);
+}
+
+.captcha-guard-cancel {
+  margin-left: auto;
+}

@@ -1,0 +1,20 @@
+en:
+  js:
+    captcha_guard:
+      title: "Human verification"
+      subtitle: "Please complete the challenge below to confirm you are human."
+      cancel: "Cancel"
+      confirm: "Verify and continue"
+      verifying: "Verifying…"
+      loading: "Loading challenge…"
+      load_failed: "Failed to load the challenge. Please check your network and retry."
+      not_configured: "CAPTCHA is not configured. Please contact an administrator."
+      arithmetic_label: "Solve the expression below"
+      arithmetic_placeholder: "Your answer"
+      refresh: "New challenge"
+      submit: "Verify"
+      answer_wrong: "Incorrect answer. Please try again."
+      expired: "The challenge expired. Please refresh."
+      login_required: "Please complete the verification before signing in."
+      post_required: "To prevent spam, please complete the verification before posting."
+      once_passed: "Verified. You can post without verification for %{minutes} minutes."

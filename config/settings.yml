@@ -1,0 +1,189 @@
+# frozen_string_literal: true
+
+# discourse-captcha-guard 站点设置
+#
+# 命名约定：全部以 captcha_guard_ 前缀，避免与官方 discourse-captcha 冲突。
+# 密钥类设置使用 secret: true，不会出现在客户端序列化结果中。
+
+plugins:
+  # ============ 总开关与场景 ============
+  captcha_guard_enabled:
+    default: false
+    client: true
+
+  # 验证码提供商
+  #   arithmetic —— 自研算式图片验证码（零外部依赖，防初级脚本）
+  #   turnstile  —— Cloudflare Turnstile
+  #   aliyun     —— 阿里云验证码 2.0（滑块/拼图/一点即过/无痕）
+  #   tencent    —— 腾讯云验证码（滑动拼图/文字点选/图形点选/无感/智能免验证）
+  captcha_guard_provider:
+    type: enum
+    default: "arithmetic"
+    choices:
+      - arithmetic
+      - turnstile
+      - aliyun
+      - tencent
+    client: true
+
+  # 注册时验证
+  captcha_guard_on_signup:
+    default: true
+    client: true
+
+  # 登录时验证策略
+  #   never          —— 不验证
+  #   after_failures —— 密码连续失败达到阈值后才验证（推荐）
+  #   always         —— 每次登录都验证
+  captcha_guard_login_mode:
+    type: enum
+    default: "after_failures"
+    choices:
+      - never
+      - after_failures
+      - always
+    client: true
+
+  # 密码登录连续失败多少次后要求验证码
+  captcha_guard_login_fail_threshold:
+    type: integer
+    default: 3
+    min: 1
+    max: 20
+    client: true
+
+  # 用户全局首次发帖/回帖时验证（post_count == 0）
+  captcha_guard_on_first_post:
+    default: true
+    client: true
+
+  # 每次发帖/回帖都验证（会显著影响活跃用户体验，默认关闭）
+  captcha_guard_on_every_post:
+    default: false
+    client: true
+
+  # 私信也验证
+  captcha_guard_on_pm:
+    default: false
+    client: true
+
+  # ============ 豁免规则 ============
+  # 信任等级达到该值即豁免（0 = 不按等级豁免）
+  captcha_guard_trust_level_exempt:
+    type: integer
+    default: 2
+    min: 0
+    max: 4
+    client: true
+
+  # 指定群组豁免
+  captcha_guard_exempt_groups:
+    type: group_list
+    default: ""
+    allow_any: false
+    client: true
+
+  # 验证通过后免验证时长（分钟）。0 = 每次都验证
+  captcha_guard_pass_ttl_minutes:
+    type: integer
+    default: 30
+    min: 0
+    max: 1440
+    client: true
+
+  # ============ 容灾与策略 ============
+  # 厂商接口异常（超时/5xx）时是否放行。阿里云官方建议放行，避免验证码成为单点故障
+  captcha_guard_fail_open:
+    default: true
+
+  # 始终强制交互验证（忽略厂商"免验证/可信用户跳过"的判定）
+  captcha_guard_always_challenge:
+    default: false
+    client: true
+
+  # 是否与官方 discourse-captcha 互斥（官方启用时本插件注册/登录场景自动让位）
+  captcha_guard_yield_to_official:
+    default: true
+
+  # ============ 算式图片验证码 ============
+  # 参与运算的最大数值
+  captcha_guard_arithmetic_max:
+    type: integer
+    default: 20
+    min: 5
+    max: 99
+
+  # 是否允许乘法（默认只出加减法）
+  captcha_guard_arithmetic_allow_multiply:
+    default: false
+
+  # ============ Cloudflare Turnstile ============
+  captcha_guard_turnstile_site_key:
+    default: ""
+    client: true
+
+  captcha_guard_turnstile_secret_key:
+    default: ""
+    secret: true
+
+  # managed / non-interactive / invisible
+  captcha_guard_turnstile_mode:
+    type: enum
+    default: "managed"
+    choices:
+      - managed
+      - non-interactive
+      - invisible
+    client: true
+
+  # ============ 阿里云验证码 2.0 ============
+  # 地域：cn（中国内地上海）/ sgp（新加坡）
+  captcha_guard_aliyun_region:
+    type: enum
+    default: "cn"
+    choices:
+      - cn
+      - sgp
+    client: true
+
+  # 身份标（prefix），控制台概览页可获取
+  captcha_guard_aliyun_prefix:
+    default: ""
+    client: true
+
+  # 场景 ID：无痕验证 + 拼图
+  captcha_guard_aliyun_scene_id:
+    default: ""
+    client: true
+
+  # 场景 ID：一点即过（留空则复用上面的场景）
+  captcha_guard_aliyun_scene_id_quick:
+    default: ""
+    client: true
+
+  # RAM 子账号 AccessKeyId（需授予 AliyunYundunAFSFullAccess）
+  captcha_guard_aliyun_access_key_id:
+    default: ""
+
+  captcha_guard_aliyun_access_key_secret:
+    default: ""
+    secret: true
+
+  # ============ 腾讯云验证码 ============
+  # 验证码应用 ID
+  captcha_guard_tencent_captcha_app_id:
+    default: ""
+    client: true
+
+  # 验证码应用密钥（服务端票据校验用）
+  captcha_guard_tencent_app_secret_key:
+    default: ""
+    secret: true
+
+  # 腾讯云 API 密钥（TC3-HMAC-SHA256 签名用，与上面的 AppSecretKey 不同）
+  captcha_guard_tencent_secret_id:
+    default: ""
+
+  captcha_guard_tencent_secret_key:
+    default: ""
+    secret: true
