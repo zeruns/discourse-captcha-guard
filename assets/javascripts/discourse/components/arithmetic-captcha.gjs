@@ -44,9 +44,18 @@ export default class ArithmeticCaptcha extends Component {
     this.answer = event.target.value;
   }
 
+  // 只在按 Enter 时拦截默认行为，其余按键必须放行，
+  // 否则输入框无法输入（曾在 keydown 上直接绑 submit 导致该问题）
   @action
-  async submit(event) {
-    event?.preventDefault?.();
+  onKeydown(event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      this.submit();
+    }
+  }
+
+  @action
+  async submit() {
     if (this.loading || !this.answer.trim()) {
       return;
     }
@@ -115,7 +124,7 @@ export default class ArithmeticCaptcha extends Component {
           value={{this.answer}}
           placeholder={{i18n "captcha_guard.arithmetic_placeholder"}}
           {{on "input" this.onInput}}
-          {{on "keydown" this.submit}}
+          {{on "keydown" this.onKeydown}}
         />
         <button
           type="button"

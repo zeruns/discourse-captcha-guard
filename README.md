@@ -7,7 +7,9 @@
 - 不修改任何 Discourse 核心文件，纯官方扩展 API
 - 不引入任何新 gem（阿里云/腾讯云签名用 Ruby 标准库实现）
 
-> 作者博客：<https://blog.zeruns.com/> ｜ 演示论坛：<https://bbs.eeclub.top/> ｜ 本项目由 AI 开发
+> [English Documentation](README_EN.md)
+
+作者博客：<https://blog.zeruns.com/> ｜ 演示论坛：<https://bbs.eeclub.top/> ｜ 本项目由 AI 开发
 
 ## 相关教程
 
