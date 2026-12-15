@@ -34,6 +34,24 @@ Author's blog: <https://blog.zeruns.com/> ｜ Demo forum: <https://bbs.eeclub.to
 
 > ⚠️ **The arithmetic CAPTCHA has limited strength** (defeatable by OCR / CAPTCHA-solving services). It is a first-line defense against simple scripts. Use behavioral providers (Turnstile / [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) / [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)) against professional abuse.
 
+## Screenshots
+
+### Admin · Plugin settings
+
+![Admin plugin settings](docs/screenshots/admin-settings.png)
+
+### Arithmetic CAPTCHA (signup / login / post modal)
+
+![Arithmetic CAPTCHA](docs/screenshots/captcha-arithmetic.png)
+
+### After verification: email code step
+
+![Email code step](docs/screenshots/signup-code-step.png)
+
+### Installed plugins list
+
+![Installed plugins list](docs/screenshots/admin-plugins.png)
+
 ## 2. Scenarios and Rules
 
 | Scenario | Setting | Default |
@@ -238,3 +256,7 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 - Initial release: four providers, five scenarios, exemptions and short-lived passes,
   tri-state failover, bilingual UI
+
+## License
+
+Licensed under the [GPL-3.0](LICENSE) license.

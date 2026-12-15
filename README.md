@@ -34,6 +34,24 @@
 
 > ⚠️ **算式验证码强度有限**（可被 OCR / 打码平台破解），定位是防初级脚本。对抗专业刷量请使用行为验证码（Turnstile / [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) / [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)）。
 
+## 界面截图
+
+### 管理后台 · 插件设置
+
+![管理后台插件设置](docs/screenshots/admin-settings.png)
+
+### 算式图片验证码（注册 / 登录 / 发帖拦截弹窗）
+
+![算式图片验证码](docs/screenshots/captcha-arithmetic.png)
+
+### 验证通过后进入邮箱验证码步骤
+
+![邮箱验证码步骤](docs/screenshots/signup-code-step.png)
+
+### 已安装插件列表
+
+![已安装插件列表](docs/screenshots/admin-plugins.png)
+
 ## 二、场景与判定规则
 
 | 场景 | 设置项 | 默认 |
@@ -237,3 +255,7 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 ### v1.0.0
 
 - 首个版本：四家 Provider、五类场景、豁免与短期通行证、三分法容灾、中英双语
+
+## 许可证
+
+本项目采用 [GPL-3.0](LICENSE) 开源协议。
