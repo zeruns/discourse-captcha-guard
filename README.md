@@ -213,6 +213,19 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ## 九、更新日志
 
+### v1.0.2
+
+- **修复：腾讯云 SDK 构造函数参数类型错误**（appId 需传字符串，传数字会抛
+  "The parameter of the constructor of the Captcha is passed incorrectly"，
+  表现为前端「验证码加载失败」）
+- **修复：腾讯云加载时机**——`window.TencentCaptcha` 在主脚本之后异步赋值，
+  改为轮询等待全局对象（三家 SDK 统一）
+- **修复：腾讯云账户级错误被误判为验证失败**（未开通套餐/欠费时会把所有
+  正常用户拦死），改为按 transient 走容灾策略
+- 新增后台「问题检查」：所选提供商凭据缺失时告警
+- 补充排查文档：阿里云 AccessKey/Secret 校验、腾讯云套餐 403 等
+
+
 ### v1.0.1
 
 - **修复：开启邮箱验证码登录的站点注册不受保护**。该类站点注册走

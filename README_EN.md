@@ -209,6 +209,20 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ## 9. Changelog
 
+### v1.0.2
+
+- **Fixed: Tencent SDK constructor argument type** — appId must be a string;
+  passing a number throws "The parameter of the constructor of the Captcha is passed
+  incorrectly" (surfaces as a frontend "CAPTCHA failed to load")
+- **Fixed: Tencent SDK load timing** — `window.TencentCaptcha` is assigned
+  asynchronously after the main script; now polls for the global (all three SDKs)
+- **Fixed: Tencent account-level errors were treated as verification failure**
+  (would block every user while the package is not activated / in arrears); now
+  transient, governed by the failover policy
+- Added admin problem check for missing provider credentials
+- Troubleshooting docs: Alibaba AccessKey/Secret validation, Tencent package 403, etc.
+
+
 ### v1.0.1
 
 - **Fixed: signup unprotected on sites using email-code login.** Those sites sign up via
