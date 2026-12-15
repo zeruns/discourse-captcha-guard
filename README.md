@@ -2,10 +2,10 @@
 
 场景化人机验证插件 for Discourse。可按场景分别启用验证码，支持四种验证方式，全部校验在服务端完成。
 
-- 支持 **算式图片验证码**（内置，零外部依赖）、**Cloudflare Turnstile**、**阿里云验证码 2.0**、**腾讯云验证码**
+- 支持 **算式图片验证码**（内置，零外部依赖）、**Cloudflare Turnstile**、**[阿里云验证码 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)**、**[腾讯云验证码](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)**
 - 覆盖 **注册 / 登录 / 首次发帖 / 每次发帖 / 私信** 五类场景，后台逐一开关
 - 不修改任何 Discourse 核心文件，纯官方扩展 API
-- 不引入任何新 gem（阿里云/腾讯云签名用 Ruby 标准库实现）
+- 不引入任何新 gem（[阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)/[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 签名用 Ruby 标准库实现）
 
 > [English Documentation](README_EN.md)
 
@@ -15,6 +15,7 @@
 
 - Discourse 论坛搭建教程，零基础部署 Discourse 开源社区论坛网站：<https://blog.zeruns.com/archives/919.html>
 - Discourse AI 配置教程，使用硅基流动 API，免费开启 AI 功能：<https://blog.zeruns.com/archives/917.html>
+- 【开源】Discourse 回帖可见/登录可见插件（discourse-reply-to-view），回复解锁隐藏内容：<https://blog.zeruns.com/archives/957.html>
 
 ## 环境要求
 
@@ -28,10 +29,10 @@
 | --- | --- | --- |
 | `arithmetic` | 内置算式图片（随机加减法，可含乘法），SVG 生成，无外部依赖 | 无 |
 | `turnstile` | Cloudflare Turnstile，支持 managed / non-interactive / invisible | Site Key + Secret Key |
-| `aliyun` | 阿里云验证码 2.0：滑块、拼图、一点即过、图像复原、无痕验证 | 身份标（prefix）、场景 ID、RAM AccessKey |
-| `tencent` | 腾讯云验证码：滑动拼图、文字点选、图形点选、无感验证、智能免验证、语音 | CaptchaAppId、AppSecretKey、API SecretId/SecretKey |
+| `aliyun` | [阿里云验证码 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)：滑块、拼图、一点即过、图像复原、无痕验证 | 身份标（prefix）、场景 ID、RAM AccessKey |
+| `tencent` | [腾讯云验证码](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)：滑动拼图、文字点选、图形点选、无感验证、智能免验证、语音 | CaptchaAppId、AppSecretKey、API SecretId/SecretKey |
 
-> ⚠️ **算式验证码强度有限**（可被 OCR / 打码平台破解），定位是防初级脚本。对抗专业刷量请使用行为验证码（Turnstile / 阿里云 / 腾讯云）。
+> ⚠️ **算式验证码强度有限**（可被 OCR / 打码平台破解），定位是防初级脚本。对抗专业刷量请使用行为验证码（Turnstile / [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) / [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)）。
 
 ## 二、场景与判定规则
 
@@ -137,6 +138,8 @@ docker cp discourse-captcha-guard app:/var/www/discourse/plugins/
 
 ### 阿里云验证码 2.0
 
+阿里云验证码产品开通地址：[https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf](https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf)
+
 1. 控制台开通「验证码 2.0」，创建 **Web/H5** 验证场景，记录 **场景 ID**
 2. 概览页获取 **身份标（prefix）**
 3. 创建 **RAM 子账号**，授予 `AliyunYundunAFSFullAccess`，生成 AccessKey
@@ -155,6 +158,8 @@ docker cp discourse-captcha-guard app:/var/www/discourse/plugins/
 > ⚠️ 客户端 `region` 与服务端 endpoint 必须匹配，否则校验会失败。
 
 ### 腾讯云验证码
+
+腾讯云验证码产品开通地址：[https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535](https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
 1. 控制台创建验证应用，记录 **CaptchaAppId** 与 **AppSecretKey**
 2. 在「访问管理」创建 API 密钥，记录 **SecretId / SecretKey**（与上面的 AppSecretKey 不同）
@@ -185,8 +190,8 @@ docker exec -u discourse app bash -lc "cd /var/www/discourse && \
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
 | 页面无验证码 | 插件未启用 / provider 未配置 / 官方插件互斥 | 检查总开关与密钥；确认 `discourse_captcha_enabled` 已关闭 |
-| 阿里云始终失败 | region 与 endpoint 不匹配；RAM 无权限；用了主账号 AccessKey | 核对 region；检查 `AliyunYundunAFSFullAccess` |
-| 腾讯云 `AuthFailure` | SecretId/SecretKey 错误（不是 AppSecretKey） | 重新生成 API 密钥 |
+| [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)始终失败 | region 与 endpoint 不匹配；RAM 无权限；用了主账号 AccessKey | 核对 region；检查 `AliyunYundunAFSFullAccess` |
+| [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | SecretId/SecretKey 错误（不是 AppSecretKey） | 重新生成 API 密钥 |
 | 登录被卡住 | `fail_open=false` 且厂商不可达 | 改为 `true` 或修复网络 |
 | 发帖频繁要求验证 | `pass_ttl_minutes=0` | 调整为 30 |
 
@@ -199,7 +204,7 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 ## 八、已知限制
 
 1. 算式验证码可被专业打码平台破解，仅作初级防护
-2. 阿里云/腾讯云的签名实现需真实凭据联调验证（单元测试只覆盖格式不变量）
+2. [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)/[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 的签名实现需真实凭据联调验证（单元测试只覆盖格式不变量）
 3. 邮箱验证码登录流程（`create_login_code`）当前未接入，仅在最终注册时校验
 4. 移动端 App 走 API Key 时豁免（服务端 `is_api?` 判断）
 

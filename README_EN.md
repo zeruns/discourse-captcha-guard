@@ -2,10 +2,10 @@
 
 Scenario-based human verification for Discourse. Enable CAPTCHA per scenario, with four providers, all validated server-side.
 
-- Supports **built-in arithmetic image CAPTCHA** (zero dependencies), **Cloudflare Turnstile**, **Alibaba Cloud Captcha 2.0**, and **Tencent Cloud Captcha**
+- Supports **built-in arithmetic image CAPTCHA** (zero dependencies), **Cloudflare Turnstile**, **[Alibaba Cloud Captcha 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)**, and **[Tencent Cloud Captcha](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)**
 - Covers **signup / login / first post / every post / private message** — each toggleable in admin
 - No core files modified; official extension APIs only
-- No new gems (Alibaba and Tencent signatures implemented with Ruby stdlib)
+- No new gems ([Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) and [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) signatures implemented with Ruby stdlib)
 
 > [中文文档](README.md)
 
@@ -15,6 +15,7 @@ Author's blog: <https://blog.zeruns.com/> ｜ Demo forum: <https://bbs.eeclub.to
 
 - Discourse setup guide — deploy an open-source community forum from scratch: <https://blog.zeruns.com/archives/919.html>
 - Discourse AI configuration guide — enable AI features for free with SiliconFlow API: <https://blog.zeruns.com/archives/917.html>
+- [Open Source] Discourse reply-to-view / login-to-view plugin (discourse-reply-to-view) — unlock hidden content by replying: <https://blog.zeruns.com/archives/957.html>
 
 ## Requirements
 
@@ -28,10 +29,10 @@ Author's blog: <https://blog.zeruns.com/> ｜ Demo forum: <https://bbs.eeclub.to
 | --- | --- | --- |
 | `arithmetic` | Built-in arithmetic image (random add/subtract, optional multiply), SVG rendered, zero dependencies | none |
 | `turnstile` | Cloudflare Turnstile: managed / non-interactive / invisible | Site Key + Secret Key |
-| `aliyun` | Alibaba Cloud Captcha 2.0: slider, puzzle, one-click, image restore, invisible | prefix, scene ID, RAM AccessKey |
-| `tencent` | Tencent Cloud Captcha: slide puzzle, text click, graphic click, passive, smart skip, voice | CaptchaAppId, AppSecretKey, API SecretId/SecretKey |
+| `aliyun` | [Alibaba Cloud Captcha 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf): slider, puzzle, one-click, image restore, invisible | prefix, scene ID, RAM AccessKey |
+| `tencent` | [Tencent Cloud Captcha](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535): slide puzzle, text click, graphic click, passive, smart skip, voice | CaptchaAppId, AppSecretKey, API SecretId/SecretKey |
 
-> ⚠️ **The arithmetic CAPTCHA has limited strength** (defeatable by OCR / CAPTCHA-solving services). It is a first-line defense against simple scripts. Use behavioral providers (Turnstile / Alibaba / Tencent) against professional abuse.
+> ⚠️ **The arithmetic CAPTCHA has limited strength** (defeatable by OCR / CAPTCHA-solving services). It is a first-line defense against simple scripts. Use behavioral providers (Turnstile / [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) / [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)) against professional abuse.
 
 ## 2. Scenarios and Rules
 
@@ -132,6 +133,8 @@ Admin → Settings → Plugins → **discourse-captcha-guard**.
 
 ### Alibaba Cloud Captcha 2.0
 
+Alibaba Cloud Captcha product activation URL: [https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf](https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf)
+
 1. Enable Captcha 2.0, create a **Web/H5** scene, note the **scene ID**
 2. Copy the **prefix** (身份标) from the console overview page
 3. Create a **RAM user** with `AliyunYundunAFSFullAccess`, generate an AccessKey
@@ -150,6 +153,8 @@ Admin → Settings → Plugins → **discourse-captcha-guard**.
 > ⚠️ The client `region` and server endpoint must match, or verification fails.
 
 ### Tencent Cloud Captcha
+
+Tencent Cloud Captcha product activation URL: [https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535](https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
 1. Create a Captcha app, note **CaptchaAppId** and **AppSecretKey**
 2. In Access Management, create an API key pair, note **SecretId / SecretKey** (different from AppSecretKey)
@@ -180,8 +185,8 @@ Covers: arithmetic generation/verification/replay/wrong-answer invalidation, sce
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | No CAPTCHA shown | Plugin disabled / provider unconfigured / official plugin conflict | Check the master switch and keys; disable `discourse_captcha_enabled` |
-| Alibaba always fails | region/endpoint mismatch; RAM lacks permission; root AccessKey used | Verify region and `AliyunYundunAFSFullAccess` |
-| Tencent `AuthFailure` | Wrong SecretId/SecretKey (not AppSecretKey) | Regenerate the API key |
+| [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) always fails | region/endpoint mismatch; RAM lacks permission; root AccessKey used | Verify region and `AliyunYundunAFSFullAccess` |
+| [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | Wrong SecretId/SecretKey (not AppSecretKey) | Regenerate the API key |
 | Users locked out | `fail_open=false` and vendor unreachable | Set it to `true` or fix connectivity |
 | CAPTCHA demanded too often | `pass_ttl_minutes=0` | Set it to 30 |
 | Input box won't accept text | Stale cached JS after upgrade | Hard refresh (Ctrl+F5) |
@@ -195,7 +200,7 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 ## 8. Known Limitations
 
 1. The arithmetic CAPTCHA can be defeated by professional solving services
-2. Alibaba/Tencent signature implementations still need live validation with real credentials (unit tests cover format invariants only)
+2. [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)/[Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) signature implementations still need live validation with real credentials (unit tests cover format invariants only)
 3. Social logins and API-key requests are exempt by design
 4. Mobile apps using an API key are exempt (server-side `is_api?`)
 
