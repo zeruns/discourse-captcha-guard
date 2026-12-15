@@ -136,7 +136,7 @@ docker cp discourse-captcha-guard app:/var/www/discourse/plugins/
 2. 填入 `captcha_guard_turnstile_site_key` / `captcha_guard_turnstile_secret_key`
 3. `captcha_guard_turnstile_mode` 选 managed（推荐）
 
-### 阿里云验证码 2.0
+### [阿里云验证码 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)
 
 阿里云验证码产品开通地址：[https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf](https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf)
 
@@ -157,7 +157,7 @@ docker cp discourse-captcha-guard app:/var/www/discourse/plugins/
 > ⚠️ 必须使用 **RAM 子账号**，禁止主账号 AccessKey。
 > ⚠️ 客户端 `region` 与服务端 endpoint 必须匹配，否则校验会失败。
 
-### 腾讯云验证码
+### [腾讯云验证码](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
 腾讯云验证码产品开通地址：[https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535](https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
@@ -172,7 +172,7 @@ docker cp discourse-captcha-guard app:/var/www/discourse/plugins/
 | `captcha_guard_tencent_secret_id` | API SecretId |
 | `captcha_guard_tencent_secret_key` | API SecretKey |
 
-> 验证方式（智能免验证 / 无感验证 / 滑动拼图 / 文字点选等）在腾讯云控制台配置，插件透传。
+> 验证方式（智能免验证 / 无感验证 / 滑动拼图 / 文字点选等）在[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)控制台配置，插件透传。
 
 ## 六、运行测试
 
@@ -194,7 +194,7 @@ docker exec -u discourse app bash -lc "cd /var/www/discourse && \
 | [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | SecretId/SecretKey 错误（不是 AppSecretKey） | 重新生成 API 密钥 |
 | [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `UnauthorizedOperation.Unauthorized`（无有效套餐包/账户已欠费） | 未开通验证码套餐或账户欠费；前端表现为 `cap_union_prehandle` 403、SDK 降级返回 `trerror` 容灾票据 | 在腾讯云控制台开通验证码套餐 |
 | [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK 报 "constructor ... passed incorrectly" | appId 传了 Number 而非 String | 升级到 v1.0.2+ |
-| 阿里云 `InvalidAccessKeyId` / `Signature not matched` | AccessKeyId 无效或 AccessKeySecret 不配对（注意：身份标 prefix 不是 AccessKeyId） | 用 RAM 子账号的 AccessKeyId + AccessKeySecret |
+| [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) `InvalidAccessKeyId` / `Signature not matched` | AccessKeyId 无效或 AccessKeySecret 不配对（注意：身份标 prefix 不是 AccessKeyId） | 用 RAM 子账号的 AccessKeyId + AccessKeySecret |
 | 登录被卡住 | `fail_open=false` 且厂商不可达 | 改为 `true` 或修复网络 |
 | 发帖频繁要求验证 | `pass_ttl_minutes=0` | 调整为 30 |
 
@@ -215,15 +215,15 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ### v1.0.2
 
-- **修复：腾讯云 SDK 构造函数参数类型错误**（appId 需传字符串，传数字会抛
+- **修复：[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK 构造函数参数类型错误**（appId 需传字符串，传数字会抛
   "The parameter of the constructor of the Captcha is passed incorrectly"，
   表现为前端「验证码加载失败」）
-- **修复：腾讯云加载时机**——`window.TencentCaptcha` 在主脚本之后异步赋值，
+- **修复：[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 加载时机**——`window.TencentCaptcha` 在主脚本之后异步赋值，
   改为轮询等待全局对象（三家 SDK 统一）
-- **修复：腾讯云账户级错误被误判为验证失败**（未开通套餐/欠费时会把所有
+- **修复：[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 账户级错误被误判为验证失败**（未开通套餐/欠费时会把所有
   正常用户拦死），改为按 transient 走容灾策略
 - 新增后台「问题检查」：所选提供商凭据缺失时告警
-- 补充排查文档：阿里云 AccessKey/Secret 校验、腾讯云套餐 403 等
+- 补充排查文档：[阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) AccessKey/Secret 校验、[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 套餐 403 等
 
 
 ### v1.0.1

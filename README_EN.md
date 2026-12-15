@@ -131,7 +131,7 @@ Admin → Settings → Plugins → **discourse-captcha-guard**.
 2. Fill `captcha_guard_turnstile_site_key` / `captcha_guard_turnstile_secret_key`
 3. Set `captcha_guard_turnstile_mode` to `managed` (recommended)
 
-### Alibaba Cloud Captcha 2.0
+### [Alibaba Cloud Captcha 2.0](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)
 
 Alibaba Cloud Captcha product activation URL: [https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf](https://www.aliyun.com/product/security/captcha?userCode=jdjc69nf)
 
@@ -152,7 +152,7 @@ Alibaba Cloud Captcha product activation URL: [https://www.aliyun.com/product/se
 > ⚠️ Always use a **RAM sub-account**, never the root AccessKey.
 > ⚠️ The client `region` and server endpoint must match, or verification fails.
 
-### Tencent Cloud Captcha
+### [Tencent Cloud Captcha](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
 Tencent Cloud Captcha product activation URL: [https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535](https://cloud.tencent.com/act/cps/redirect?redirect=10717&cps_key=69aab81d20a9e10e5ad56107d5303535)
 
@@ -167,7 +167,7 @@ Tencent Cloud Captcha product activation URL: [https://cloud.tencent.com/act/cps
 | `captcha_guard_tencent_secret_id` | API SecretId |
 | `captcha_guard_tencent_secret_key` | API SecretKey |
 
-> Verification modes (smart skip / passive / slide puzzle / text click, …) are configured in the Tencent console; the plugin passes them through.
+> Verification modes (smart skip / passive / slide puzzle / text click, …) are configured in the [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) console; the plugin passes them through.
 
 ## 6. Running Tests
 
@@ -189,7 +189,7 @@ Covers: arithmetic generation/verification/replay/wrong-answer invalidation, sce
 | [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | Wrong SecretId/SecretKey (not AppSecretKey) | Regenerate the API key |
 | [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `UnauthorizedOperation.Unauthorized` (no package / arrears) | Captcha package not activated or account in arrears; frontend sees `cap_union_prehandle` 403 and the SDK falls back to a `trerror` ticket | Purchase a Captcha package in the Tencent console |
 | [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK: "constructor ... passed incorrectly" | appId passed as Number instead of String | Upgrade to v1.0.2+ |
-| Alibaba `InvalidAccessKeyId` / `Signature not matched` | Invalid AccessKeyId or mismatched AccessKeySecret (the prefix is NOT the AccessKeyId) | Use the RAM user AccessKeyId + AccessKeySecret |
+| [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) `InvalidAccessKeyId` / `Signature not matched` | Invalid AccessKeyId or mismatched AccessKeySecret (the prefix is NOT the AccessKeyId) | Use the RAM user AccessKeyId + AccessKeySecret |
 | Users locked out | `fail_open=false` and vendor unreachable | Set it to `true` or fix connectivity |
 | CAPTCHA demanded too often | `pass_ttl_minutes=0` | Set it to 30 |
 | Input box won't accept text | Stale cached JS after upgrade | Hard refresh (Ctrl+F5) |
@@ -211,16 +211,16 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ### v1.0.2
 
-- **Fixed: Tencent SDK constructor argument type** — appId must be a string;
+- **Fixed: [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK constructor argument type** — appId must be a string;
   passing a number throws "The parameter of the constructor of the Captcha is passed
   incorrectly" (surfaces as a frontend "CAPTCHA failed to load")
-- **Fixed: Tencent SDK load timing** — `window.TencentCaptcha` is assigned
+- **Fixed: [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK load timing** — `window.TencentCaptcha` is assigned
   asynchronously after the main script; now polls for the global (all three SDKs)
-- **Fixed: Tencent account-level errors were treated as verification failure**
+- **Fixed: [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) account-level errors were treated as verification failure**
   (would block every user while the package is not activated / in arrears); now
   transient, governed by the failover policy
 - Added admin problem check for missing provider credentials
-- Troubleshooting docs: Alibaba AccessKey/Secret validation, Tencent package 403, etc.
+- Troubleshooting docs: [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) AccessKey/Secret validation, [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) package 403, etc.
 
 
 ### v1.0.1
