@@ -192,6 +192,9 @@ docker exec -u discourse app bash -lc "cd /var/www/discourse && \
 | 页面无验证码 | 插件未启用 / provider 未配置 / 官方插件互斥 | 检查总开关与密钥；确认 `discourse_captcha_enabled` 已关闭 |
 | [阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)始终失败 | region 与 endpoint 不匹配；RAM 无权限；用了主账号 AccessKey | 核对 region；检查 `AliyunYundunAFSFullAccess` |
 | [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | SecretId/SecretKey 错误（不是 AppSecretKey） | 重新生成 API 密钥 |
+| [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `UnauthorizedOperation.Unauthorized`（无有效套餐包/账户已欠费） | 未开通验证码套餐或账户欠费；前端表现为 `cap_union_prehandle` 403、SDK 降级返回 `trerror` 容灾票据 | 在腾讯云控制台开通验证码套餐 |
+| [腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK 报 "constructor ... passed incorrectly" | appId 传了 Number 而非 String | 升级到 v1.0.2+ |
+| 阿里云 `InvalidAccessKeyId` / `Signature not matched` | AccessKeyId 无效或 AccessKeySecret 不配对（注意：身份标 prefix 不是 AccessKeyId） | 用 RAM 子账号的 AccessKeyId + AccessKeySecret |
 | 登录被卡住 | `fail_open=false` 且厂商不可达 | 改为 `true` 或修复网络 |
 | 发帖频繁要求验证 | `pass_ttl_minutes=0` | 调整为 30 |
 

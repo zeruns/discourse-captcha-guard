@@ -187,6 +187,9 @@ Covers: arithmetic generation/verification/replay/wrong-answer invalidation, sce
 | No CAPTCHA shown | Plugin disabled / provider unconfigured / official plugin conflict | Check the master switch and keys; disable `discourse_captcha_enabled` |
 | [Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) always fails | region/endpoint mismatch; RAM lacks permission; root AccessKey used | Verify region and `AliyunYundunAFSFullAccess` |
 | [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `AuthFailure` | Wrong SecretId/SecretKey (not AppSecretKey) | Regenerate the API key |
+| [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) `UnauthorizedOperation.Unauthorized` (no package / arrears) | Captcha package not activated or account in arrears; frontend sees `cap_union_prehandle` 403 and the SDK falls back to a `trerror` ticket | Purchase a Captcha package in the Tencent console |
+| [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) SDK: "constructor ... passed incorrectly" | appId passed as Number instead of String | Upgrade to v1.0.2+ |
+| Alibaba `InvalidAccessKeyId` / `Signature not matched` | Invalid AccessKeyId or mismatched AccessKeySecret (the prefix is NOT the AccessKeyId) | Use the RAM user AccessKeyId + AccessKeySecret |
 | Users locked out | `fail_open=false` and vendor unreachable | Set it to `true` or fix connectivity |
 | CAPTCHA demanded too often | `pass_ttl_minutes=0` | Set it to 30 |
 | Input box won't accept text | Stale cached JS after upgrade | Hard refresh (Ctrl+F5) |
