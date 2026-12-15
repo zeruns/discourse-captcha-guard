@@ -69,6 +69,53 @@ RSpec.describe DiscourseCaptchaGuard::Verifier do
     end
   end
 
+  describe "腾讯云账户级错误不应误判为验证失败" do
+    let(:tencent) { DiscourseCaptchaGuard::Providers::Tencent.new }
+
+    before do
+      SiteSetting.captcha_guard_tencent_captcha_app_id = "198430382"
+      SiteSetting.captcha_guard_tencent_app_secret_key = "appsecret"
+      SiteSetting.captcha_guard_tencent_secret_id = "AKIDtest"
+      SiteSetting.captcha_guard_tencent_secret_key = "secret"
+    end
+
+    def stub_tencent_response(body)
+      allow(DiscourseCaptchaGuard::Signatures::TencentTc3).to receive(:call).and_return([200, body])
+    end
+
+    it "未开通套餐/欠费返回 transient（走容灾），而不是拦截用户" do
+      stub_tencent_response(
+        { "Response" => { "CaptchaCode" => -1, "Error" => { "Code" => "UnauthorizedOperation.Unauthorized" } } },
+      )
+
+      result = tencent.verify({ "ticket" => "t", "randstr" => "r" }.to_json)
+      expect(result.status).to eq(:transient)
+      expect(result.code).to eq("UnauthorizedOperation.Unauthorized")
+    end
+
+    it "鉴权失败返回 transient" do
+      stub_tencent_response(
+        { "Response" => { "CaptchaCode" => 0, "Error" => { "Code" => "AuthFailure.SignatureFailure" } } },
+      )
+
+      expect(tencent.verify({ "ticket" => "t", "randstr" => "r" }.to_json).status).to eq(:transient)
+    end
+
+    it "业务拒绝（Ticket 过期）仍返回 failed" do
+      stub_tencent_response({ "Response" => { "CaptchaCode" => 8, "CaptchaMsg" => "ticket expired" } })
+
+      result = tencent.verify({ "ticket" => "t", "randstr" => "r" }.to_json)
+      expect(result.status).to eq(:failed)
+      expect(result.code).to eq("captcha_code_8")
+    end
+
+    it "无感验证 EvilLevel=100 判为失败" do
+      stub_tencent_response({ "Response" => { "CaptchaCode" => 1, "EvilLevel" => 100 } })
+
+      expect(tencent.verify({ "ticket" => "t", "randstr" => "r" }.to_json).status).to eq(:failed)
+    end
+  end
+
   describe ".client_config" do
     it "不包含任何密钥字段" do
       SiteSetting.captcha_guard_aliyun_access_key_secret = "SUPER_SECRET_VALUE"

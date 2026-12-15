@@ -54,6 +54,10 @@ after_initialize do
     type: :string,
   }
 
+  # 管理后台「问题检查」：所选提供商凭据缺失时告警
+  require_relative "app/services/problem_check/captcha_guard_configuration"
+  register_problem_check ProblemCheck::CaptchaGuardConfiguration
+
   reloadable_patch do |_plugin|
     ::UsersController.prepend(::DiscourseCaptchaGuard::Extensions::UsersController)
     ::SessionController.prepend(::DiscourseCaptchaGuard::Extensions::SessionController)

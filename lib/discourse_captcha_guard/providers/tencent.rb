@@ -74,6 +74,14 @@ module ::DiscourseCaptchaGuard
         return Result.transient(code: "http_#{code}") if code >= 500
 
         response = body["Response"] || {}
+
+        # 账户/权限类错误（未开通套餐、欠费、密钥错误、鉴权失败）不是"用户验证不通过"，
+        # 而是配置问题。必须按 transient 交给容灾策略处理，
+        # 否则会把所有正常用户判为验证失败而拦死。
+        if (error = response["Error"]).present?
+          return Result.transient(code: error["Code"].presence || "api_error")
+        end
+
         captcha_code = response["CaptchaCode"].to_i
         evil_level = response["EvilLevel"].to_i
 
@@ -84,9 +92,6 @@ module ::DiscourseCaptchaGuard
           else
             Result.success
           end
-        elsif captcha_code.zero?
-          # 鉴权失败等（AuthFailure）
-          Result.transient(code: response.dig("Error", "Code").presence || "unexpected_response")
         else
           Result.failed(code: "captcha_code_#{captcha_code}")
         end

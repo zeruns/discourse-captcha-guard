@@ -29,6 +29,25 @@ export default class CaptchaGuardWidget extends Component {
 
   widgetInstance = null;
 
+  /**
+   * 等待 SDK 暴露全局对象。
+   *
+   * 腾讯云的 window.TencentCaptcha 是在主脚本加载完成后、异步拉取 frame 脚本
+   * 之后才赋值的，loadScript 一 resolve 就检查必然是 undefined（这正是
+   * "验证码加载失败"的原因）。因此三个 provider 统一改为轮询等待。
+   */
+  async #waitForGlobal(name, timeout = 10000) {
+    const started = Date.now();
+    while (Date.now() - started < timeout) {
+      const value = window[name];
+      if (typeof value !== "undefined" && value !== null) {
+        return value;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 120));
+    }
+    throw new Error(`${name} unavailable after ${timeout}ms`);
+  }
+
   get isArithmetic() {
     return this.args.provider === "arithmetic";
   }
@@ -88,12 +107,9 @@ export default class CaptchaGuardWidget extends Component {
   // ---------------- Turnstile ----------------
   async #setupTurnstile(element) {
     await loadScript(TURNSTILE_SCRIPT);
+    const turnstile = await this.#waitForGlobal("turnstile");
 
-    if (!window.turnstile) {
-      throw new Error("turnstile unavailable");
-    }
-
-    this.widgetInstance = window.turnstile.render(element, {
+    this.widgetInstance = turnstile.render(element, {
       sitekey: this.settings.site_key,
       theme: "auto",
       callback: (token) => this.args.onToken?.(token),
@@ -113,10 +129,7 @@ export default class CaptchaGuardWidget extends Component {
     };
 
     await loadScript(ALIYUN_SCRIPT);
-
-    if (typeof window.initAliyunCaptcha !== "function") {
-      throw new Error("aliyun captcha unavailable");
-    }
+    const initAliyunCaptcha = await this.#waitForGlobal("initAliyunCaptcha");
 
     const lang = (document.documentElement.lang || "zh").toLowerCase();
     const language = lang.startsWith("zh")
@@ -125,7 +138,7 @@ export default class CaptchaGuardWidget extends Component {
         : "cn"
       : "en";
 
-    window.initAliyunCaptcha({
+    initAliyunCaptcha({
       SceneId: this.settings.scene_id,
       mode: "popup",
       element: "#captcha-guard-aliyun-element",
@@ -148,13 +161,11 @@ export default class CaptchaGuardWidget extends Component {
   // ---------------- 腾讯云 ----------------
   async #setupTencent() {
     await loadScript(TENCENT_SCRIPT);
-
-    if (typeof window.TencentCaptcha !== "function") {
-      throw new Error("tencent captcha unavailable");
-    }
+    // 必须等待：SDK 先加载主脚本，再异步拉取 frame 脚本，最后才赋值全局对象
+    const TencentCaptcha = await this.#waitForGlobal("TencentCaptcha");
 
     const appId = Number(this.settings.captcha_app_id);
-    this.widgetInstance = new window.TencentCaptcha(appId, (res) => {
+    this.widgetInstance = new TencentCaptcha(appId, (res) => {
       if (res.ret === 0 && res.ticket) {
         this.args.onToken?.(
           JSON.stringify({ ticket: res.ticket, randstr: res.randstr })
