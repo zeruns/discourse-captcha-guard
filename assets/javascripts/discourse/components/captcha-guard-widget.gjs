@@ -164,7 +164,9 @@ export default class CaptchaGuardWidget extends Component {
     // 必须等待：SDK 先加载主脚本，再异步拉取 frame 脚本，最后才赋值全局对象
     const TencentCaptcha = await this.#waitForGlobal("TencentCaptcha");
 
-    const appId = Number(this.settings.captcha_app_id);
+    // 必须是字符串：SDK 用 typeof 校验 "$btn" 参数，传 Number 会抛
+    // "The parameter of the constructor of the Captcha is passed incorrectly"
+    const appId = String(this.settings.captcha_app_id);
     this.widgetInstance = new TencentCaptcha(appId, (res) => {
       if (res.ret === 0 && res.ticket) {
         this.args.onToken?.(
