@@ -1,0 +1,20 @@
+es:
+  js:
+    captcha_guard:
+      title: "Captcha Guard"
+      subtitle: "Para confirmar que eres humano, completa el desafío a continuación."
+      cancel: "Cancelar"
+      confirm: "Verificar y continuar"
+      verifying: "Verificando…"
+      loading: "Cargando desafío…"
+      load_failed: "No se pudo cargar el desafío. Comprueba tu conexión e inténtalo de nuevo."
+      not_configured: "El CAPTCHA no está configurado. Contacta con un administrador."
+      arithmetic_label: "Resuelve esta expresión"
+      arithmetic_placeholder: "Tu respuesta"
+      refresh: "Nuevo desafío"
+      submit: "Verificar"
+      answer_wrong: "Respuesta incorrecta. Inténtalo de nuevo."
+      expired: "El desafío ha expirado. Actualízalo."
+      login_required: "Completa la verificación antes de iniciar sesión."
+      post_required: "Para evitar spam, completa la verificación antes de publicar."
+      once_passed: "Verificado. Puedes publicar sin verificación durante %{minutes} minutos."

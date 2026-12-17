@@ -1,0 +1,20 @@
+ko:
+  js:
+    captcha_guard:
+      title: "Captcha Guard"
+      subtitle: "사람임을 확인하려면 아래 인증을 완료하세요."
+      cancel: "취소"
+      confirm: "인증하고 계속"
+      verifying: "확인 중…"
+      loading: "인증 로딩 중…"
+      load_failed: "인증을 불러오지 못했습니다. 네트워크를 확인한 후 다시 시도하세요."
+      not_configured: "CAPTCHA가 구성되지 않았습니다. 관리자에게 문의하세요."
+      arithmetic_label: "식을 계산하세요"
+      arithmetic_placeholder: "답 입력"
+      refresh: "다른 문제"
+      submit: "확인"
+      answer_wrong: "답이 올바르지 않습니다. 다시 시도하세요."
+      expired: "인증이 만료되었습니다. 새로 고치세요."
+      login_required: "로그인하기 전에 인증을 완료하세요."
+      post_required: "스팸 방지를 위해 게시하기 전에 인증을 완료하세요."
+      once_passed: "인증되었습니다. %{minutes}분 동안 인증 없이 게시할 수 있습니다."

@@ -1,0 +1,20 @@
+zh_TW:
+  js:
+    captcha_guard:
+      title: "人機驗證守衛"
+      subtitle: "為確認你是真人，請完成以下驗證。"
+      cancel: "取消"
+      confirm: "驗證並繼續"
+      verifying: "驗證中…"
+      loading: "驗證碼載入中…"
+      load_failed: "驗證碼載入失敗，請檢查網路後重試。"
+      not_configured: "驗證碼尚未設定，請聯絡管理員。"
+      arithmetic_label: "請計算算式結果"
+      arithmetic_placeholder: "輸入答案"
+      refresh: "換一題"
+      submit: "驗證"
+      answer_wrong: "答案不正確，請重試。"
+      expired: "驗證碼已過期，請重新整理。"
+      login_required: "請先完成人機驗證再登入。"
+      post_required: "為防止垃圾內容，發帖前請完成人機驗證。"
+      once_passed: "驗證通過，%{minutes} 分鐘內發帖無需再次驗證。"

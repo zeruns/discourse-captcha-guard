@@ -6,6 +6,7 @@ Scenario-based human verification for Discourse. Enable CAPTCHA per scenario, wi
 - Covers **signup / login / first post / every post / private message** — each toggleable in admin
 - No core files modified; official extension APIs only
 - No new gems ([Alibaba](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf) and [Tencent](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) signatures implemented with Ruby stdlib)
+- Languages: 简体中文, 繁體中文, English, Español, 日本語, 한국어, Русский, tiếng Việt
 
 > [中文文档](README.md)
 
@@ -226,6 +227,10 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 4. Mobile apps using an API key are exempt (server-side `is_api?`)
 
 ## 9. Changelog
+
+### v1.0.3
+
+- Added 6 languages: Español, 日本語, 한국어, Русский, tiếng Việt, 繁體中文 (8 in total, including admin setting descriptions)
 
 ### v1.0.2
 

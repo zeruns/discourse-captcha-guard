@@ -3,7 +3,7 @@
 # name: discourse-captcha-guard
 # about: 场景化人机验证守卫。支持算式图片验证码、Cloudflare Turnstile、阿里云验证码 2.0、
 #        腾讯云验证码；可分别控制注册、登录、首次发帖、每次发帖、私信是否需要验证。
-# version: 1.0.2
+# version: 1.0.3
 # authors: zeruns
 # url: https://github.com/zeruns/discourse-captcha-guard
 # required_version: 3.4.0

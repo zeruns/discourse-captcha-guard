@@ -6,6 +6,7 @@
 - 覆盖 **注册 / 登录 / 首次发帖 / 每次发帖 / 私信** 五类场景，后台逐一开关
 - 不修改任何 Discourse 核心文件，纯官方扩展 API
 - 不引入任何新 gem（[阿里云](https://www.aliyun.com/minisite/goods?userCode=jdjc69nf)/[腾讯云](https://cloud.tencent.com/act/cps/redirect?redirect=2446&cps_key=69aab81d20a9e10e5ad56107d5303535) 签名用 Ruby 标准库实现）
+- 多语言：简体中文、繁體中文、English、Español、日本語、한국어、Русский、tiếng Việt
 
 > [English Documentation](README_EN.md)
 
@@ -230,6 +231,10 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 4. 移动端 App 走 API Key 时豁免（服务端 `is_api?` 判断）
 
 ## 九、更新日志
+
+### v1.0.3
+
+- 新增 6 种语言：Español、日本語、한국어、Русский、tiếng Việt、繁體中文（现共 8 种，含后台设置描述）
 
 ### v1.0.2
 

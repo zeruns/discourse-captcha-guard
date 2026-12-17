@@ -1,0 +1,20 @@
+vi:
+  js:
+    captcha_guard:
+      title: "Captcha Guard"
+      subtitle: "Để xác nhận bạn là người thật, vui lòng hoàn thành thử thách bên dưới."
+      cancel: "Hủy"
+      confirm: "Xác minh và tiếp tục"
+      verifying: "Đang xác minh…"
+      loading: "Đang tải thử thách…"
+      load_failed: "Không thể tải thử thách. Vui lòng kiểm tra mạng và thử lại."
+      not_configured: "CAPTCHA chưa được cấu hình. Vui lòng liên hệ quản trị viên."
+      arithmetic_label: "Hãy tính biểu thức sau"
+      arithmetic_placeholder: "Nhập câu trả lời"
+      refresh: "Câu khác"
+      submit: "Xác minh"
+      answer_wrong: "Câu trả lời không đúng. Vui lòng thử lại."
+      expired: "Thử thách đã hết hạn. Vui lòng làm mới."
+      login_required: "Vui lòng hoàn tất xác minh trước khi đăng nhập."
+      post_required: "Để ngăn spam, vui lòng hoàn tất xác minh trước khi đăng bài."
+      once_passed: "Đã xác minh. Bạn có thể đăng bài không cần xác minh trong %{minutes} phút."
