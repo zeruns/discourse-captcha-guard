@@ -161,34 +161,76 @@ export default {
       );
 
       /* ============ 3. 密码登录 ============ */
+      // 注意：核心模板把 @controller.localLogin 当普通参数传给 <LocalLoginForm>，
+      // 组件里以 `this.args.login()` 的形式调用。若这里覆盖成普通原型方法，
+      // 运行时 this 会变成 args 对象（不是控制器实例），于是：
+      //   - `this.loginName` 恰好能从 args 取到同名参数，看起来"正常"；
+      //   - 但 `super.localLogin()` 里的私有字段（如 this.#loggingIn）会抛
+      //     TypeError，导致点击登录没有任何反应，也不会发出 POST /session。
+      // 因此必须用 getter 返回一个绑定到控制器实例的函数。
+      const loginWrappers = new WeakMap();
+
       guard("patch controller:login", () =>
         api.modifyClass("controller:login", (Superclass) =>
           class extends Superclass {
-            async localLogin() {
-              try {
-                const requirement = await ajax(
-                  "/captcha-guard/requirement.json",
-                  { data: { login: this.loginName } }
-                );
+            get localLogin() {
+              let wrapper = loginWrappers.get(this);
 
-                if (requirement?.enabled && requirement.login_required_now) {
-                  const token = await requestToken("login");
-
-                  if (token === null) {
-                    this.flash = i18n("captcha_guard.login_required");
-                    this.flashType = "error";
-                    return;
-                  }
-
-                  if (token) {
-                    await stageToken("login", token);
-                  }
-                }
-              } catch {
-                // 需求查询失败时继续原流程，由服务端最终裁决
+              if (wrapper) {
+                return wrapper;
               }
 
-              return super.localLogin();
+              const controller = this;
+              const parentLogin = super.localLogin;
+
+              if (typeof parentLogin !== "function") {
+                // 核心实现变了就不拦截，避免把登录搞坏
+                return parentLogin;
+              }
+
+              wrapper = async (...loginArgs) => {
+                try {
+                  const requirement = await ajax(
+                    "/captcha-guard/requirement.json",
+                    { data: { login: controller.loginName } }
+                  );
+
+                  if (requirement?.enabled && requirement.login_required_now) {
+                    const token = await requestToken("login");
+
+                    if (token === null) {
+                      controller.flash = i18n("captcha_guard.login_required");
+                      controller.flashType = "error";
+                      return;
+                    }
+
+                    if (token) {
+                      await stageToken("login", token);
+                    }
+                  }
+                } catch {
+                  // 需求查询失败时继续原流程，由服务端最终裁决
+                }
+
+                return parentLogin.apply(controller, loginArgs);
+              };
+
+              loginWrappers.set(this, wrapper);
+
+              // 父类 @action 的 getter 可能会把"已绑定的父方法"缓存成实例属性，
+              // 这里显式定义自己的实例属性，保证后续读取拿到的是带校验的包装函数。
+              try {
+                Object.defineProperty(this, "localLogin", {
+                  value: wrapper,
+                  configurable: true,
+                  enumerable: true,
+                  writable: true,
+                });
+              } catch {
+                // 个别版本不允许定义实例属性时，退回 WeakMap 缓存即可
+              }
+
+              return wrapper;
             }
           }
         )

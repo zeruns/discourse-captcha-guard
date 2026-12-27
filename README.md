@@ -232,6 +232,11 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ## 九、更新日志
 
+### v1.0.4
+
+- **修复：点击「登录」按钮没有任何反应**（Discourse 2027 新版前端）。核心模板把 `@controller.localLogin` 作为普通参数传给 `<LocalLoginForm>`，组件以 `this.args.login()` 调用，插件覆盖的普通原型方法因此丢失 `this`，`super.localLogin()` 访问私有字段抛 `TypeError`，请求发不出去。现改为用 getter 返回绑定到控制器实例的包装函数
+- 兼容检查：Composer 场景（`service:composer.save` 由核心内部 `this.save()` 调用）不受影响，无需改动
+
 ### v1.0.3
 
 - 新增 6 种语言：Español、日本語、한국어、Русский、tiếng Việt、繁體中文（现共 8 种，含后台设置描述）

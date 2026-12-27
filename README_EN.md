@@ -228,6 +228,11 @@ docker exec app tail -f /var/www/discourse/log/production.log | grep captcha-gua
 
 ## 9. Changelog
 
+### v1.0.4
+
+- **Fix: clicking the "Log In" button did nothing** (Discourse 2027 frontend). The core template passes `@controller.localLogin` as a plain argument to `<LocalLoginForm>`, which calls it as `this.args.login()`. The plugin's plain prototype override therefore lost `this`, and `super.localLogin()` threw a `TypeError` on a private field, so no `POST /session` was ever sent. The override is now a getter that returns a wrapper bound to the controller instance
+- Compatibility note: the composer scene (`service:composer.save`, called by core as `this.save()`) is unaffected
+
 ### v1.0.3
 
 - Added 6 languages: Español, 日本語, 한국어, Русский, tiếng Việt, 繁體中文 (8 in total, including admin setting descriptions)
